@@ -1,33 +1,60 @@
-<div class="container" style="max-width: 460px;">
-  <div class="card">
-    <h2>Create an Account</h2>
-    <form [formGroup]="form" (ngSubmit)="submit()">
-      <label>Full Name</label>
-      <input type="text" formControlName="fullName" placeholder="Manoja Somarathna">
+<div class="register-page">
+  <div class="register-left">
+    <div class="brand">
+      <span class="brand-icon">🛒</span>
+      <h1>ShopEase</h1>
+    </div>
+    <p class="brand-tagline">Your one-stop destination for everything you love.</p>
+    <ul class="perks">
+      <li>✅ Fast & secure checkout</li>
+      <li>✅ Track orders in real time</li>
+      <li>✅ Exclusive member deals</li>
+    </ul>
+  </div>
 
-      <label>Email</label>
-      <input type="email" formControlName="email" placeholder="you@example.com">
+  <div class="register-right">
+    <div class="register-card">
+      <h2>Create Account</h2>
+      <p class="sub">Join us today — it's free!</p>
 
-      <label>Password</label>
-      <input type="password" formControlName="password" placeholder="At least 6 characters">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" formControlName="fullName" placeholder="Full Name">
+        </div>
 
-      <label>Phone (optional)</label>
-      <input type="text" formControlName="phone" placeholder="07XXXXXXXX">
+        <div class="input-group">
+          <span class="input-icon">✉️</span>
+          <input type="email" formControlName="email" placeholder="Email Address">
+        </div>
 
-      <label>Address (optional)</label>
-      <textarea formControlName="address" rows="2" placeholder="Delivery address"></textarea>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" formControlName="password" placeholder="Password (min 6 chars)">
+        </div>
 
-      @if (errorMessage) {
-        <p class="error-text">{{ errorMessage }}</p>
-      }
+        <div class="input-group">
+          <span class="input-icon">📞</span>
+          <input type="text" formControlName="phone" placeholder="Phone (optional)">
+        </div>
 
-      <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading">
-        {{ loading ? 'Creating account...' : 'Register' }}
-      </button>
-    </form>
+        <div class="input-group">
+          <span class="input-icon">📍</span>
+          <textarea formControlName="address" rows="2" placeholder="Delivery Address (optional)"></textarea>
+        </div>
 
-    <p style="margin-top: 16px; font-size: 14px;">
-      Already have an account? <a routerLink="/login">Login here</a>
-    </p>
+        @if (errorMessage) {
+          <p class="error-text">{{ errorMessage }}</p>
+        }
+
+        <button class="register-btn" type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? 'Creating account...' : 'Create Account →' }}
+        </button>
+      </form>
+
+      <p class="login-link">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+    </div>
   </div>
 </div>

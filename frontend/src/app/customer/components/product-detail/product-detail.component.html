@@ -1,0 +1,37 @@
+<div class="container" style="max-width: 800px;">
+  @if (product) {
+    <button class="btn btn-secondary" (click)="goBack()" style="margin-bottom:16px;">← Back</button>
+
+    <div class="card" style="display:flex; gap:24px;">
+      <img [src]="product.imageUrl || 'https://via.placeholder.com/300x300?text=No+Image'"
+           alt="{{ product.name }}" style="width:280px; height:280px; object-fit:cover; border-radius:8px;">
+
+      <div>
+        <h2 style="margin-top:0;">{{ product.name }}</h2>
+        <p style="color:#6b7280;">{{ product.category?.name }}</p>
+        <p style="font-size:22px; font-weight:700;">Rs. {{ product.price | number:'1.2-2' }}</p>
+        <p>{{ product.description }}</p>
+        <p style="font-size:13px; color: {{ product.stockQuantity > 0 ? '#16a34a' : '#dc2626' }};">
+          {{ product.stockQuantity > 0 ? product.stockQuantity + ' units in stock' : 'Out of stock' }}
+        </p>
+
+        @if (auth.isLoggedIn() && !auth.isAdmin()) {
+          <div style="display:flex; align-items:center; gap:10px; margin-top:16px;">
+            <label style="margin:0;">Qty:</label>
+            <input type="number" [(ngModel)]="quantity" min="1" [max]="product.stockQuantity"
+                   style="width:80px; margin:0;">
+            <button class="btn btn-primary" [disabled]="product.stockQuantity === 0" (click)="addToCart()">
+              Add to Cart
+            </button>
+          </div>
+        }
+
+        @if (message) {
+          <p class="success-text">{{ message }}</p>
+        }
+      </div>
+    </div>
+  } @else {
+    <p>Loading product...</p>
+  }
+</div>

@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <a routerLink="/products" class="brand">🛒 Ecom Manager</a>
+
+  <div class="links">
+    <a routerLink="/products">Products</a>
+
+    @if (auth.isLoggedIn() && !auth.isAdmin()) {
+      <a routerLink="/cart">Cart</a>
+      <a routerLink="/orders">My Orders</a>
+    }
+
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin">Dashboard</a>
+      <a routerLink="/admin/products">Manage Products</a>
+      <a routerLink="/admin/categories">Manage Categories</a>
+      <a routerLink="/admin/orders">Manage Orders</a>
+    }
+
+    @if (!auth.isLoggedIn()) {
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    } @else {
+      <span class="user-name">Hi, {{ auth.currentUser()?.fullName }}</span>
+      <button class="btn btn-secondary" (click)="logout()">Logout</button>
+    }
+  </div>
+</nav>

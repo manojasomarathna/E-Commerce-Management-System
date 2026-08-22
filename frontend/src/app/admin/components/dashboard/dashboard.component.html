@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>Admin Dashboard</h2>
+
+  @if (stats) {
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
+      <div class="card">
+        <p style="color:#6b7280; margin:0;">Total Orders</p>
+        <h2 style="margin:6px 0 0;">{{ stats.totalOrders }}</h2>
+      </div>
+      <div class="card">
+        <p style="color:#6b7280; margin:0;">Total Revenue</p>
+        <h2 style="margin:6px 0 0;">Rs. {{ stats.totalRevenue | number:'1.2-2' }}</h2>
+      </div>
+      <div class="card">
+        <p style="color:#6b7280; margin:0;">Pending Orders</p>
+        <h2 style="margin:6px 0 0;">{{ stats.pendingOrders }}</h2>
+      </div>
+      <div class="card">
+        <p style="color:#6b7280; margin:0;">Delivered Orders</p>
+        <h2 style="margin:6px 0 0;">{{ stats.deliveredOrders }}</h2>
+      </div>
+    </div>
+  }
+
+  <div style="display:flex; gap:14px; margin-bottom:24px;">
+    <a routerLink="/admin/products" class="btn btn-primary">Manage Products</a>
+    <a routerLink="/admin/categories" class="btn btn-primary">Manage Categories</a>
+    <a routerLink="/admin/orders" class="btn btn-primary">Manage Orders</a>
+  </div>
+
+  <div class="card">
+    <h3>Low Stock Alert (below 10 units)</h3>
+    @if (lowStockProducts.length > 0) {
+      <table>
+        <thead><tr><th>Product</th><th>Stock</th></tr></thead>
+        <tbody>
+          @for (p of lowStockProducts; track p.id) {
+            <tr><td>{{ p.name }}</td><td style="color:#dc2626; font-weight:600;">{{ p.stockQuantity }}</td></tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>All products are well stocked. ✅</p>
+    }
+  </div>
+</div>

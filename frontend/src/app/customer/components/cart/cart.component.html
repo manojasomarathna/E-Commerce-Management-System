@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Your Cart</h2>
+
+  @if (cart && cart.items.length > 0) {
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+        </thead>
+        <tbody>
+          @for (item of cart.items; track item.id) {
+            <tr>
+              <td>{{ item.product.name }}</td>
+              <td>Rs. {{ item.product.price | number:'1.2-2' }}</td>
+              <td>
+                <button class="btn btn-secondary" (click)="decrement(item.id, item.quantity)">-</button>
+                &nbsp;{{ item.quantity }}&nbsp;
+                <button class="btn btn-secondary" (click)="increment(item.id, item.quantity)">+</button>
+              </td>
+              <td>Rs. {{ (item.product.price * item.quantity) | number:'1.2-2' }}</td>
+              <td><button class="btn btn-danger" (click)="remove(item.id)">Remove</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div style="text-align:right; margin-top:16px;">
+        <h3>Total: Rs. {{ total | number:'1.2-2' }}</h3>
+        <button class="btn btn-primary" (click)="goToCheckout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  } @else {
+    <p>Your cart is empty. <a routerLink="/products">Browse products</a></p>
+  }
+</div>

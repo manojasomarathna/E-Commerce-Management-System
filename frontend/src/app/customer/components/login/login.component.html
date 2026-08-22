@@ -1,0 +1,24 @@
+<div class="container" style="max-width: 420px;">
+  <div class="card">
+    <h2>Login</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="you@example.com">
+
+      <label>Password</label>
+      <input type="password" formControlName="password" placeholder="••••••••">
+
+      @if (errorMessage) {
+        <p class="error-text">{{ errorMessage }}</p>
+      }
+
+      <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p style="margin-top: 16px; font-size: 14px;">
+      Don't have an account? <a routerLink="/register">Register here</a>
+    </p>
+  </div>
+</div>

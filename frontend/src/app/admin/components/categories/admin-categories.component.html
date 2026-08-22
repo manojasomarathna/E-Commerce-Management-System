@@ -1,0 +1,46 @@
+<div class="container">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Manage Categories</h2>
+    <button class="btn btn-primary" (click)="openCreateForm()">+ Add Category</button>
+  </div>
+
+  @if (showForm) {
+    <div class="card" style="margin-bottom:20px;">
+      <h3>{{ editingId ? 'Edit Category' : 'New Category' }}</h3>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <label>Name</label>
+        <input type="text" formControlName="name">
+
+        <label>Description</label>
+        <textarea formControlName="description" rows="2"></textarea>
+
+        @if (errorMessage) {
+          <p class="error-text">{{ errorMessage }}</p>
+        }
+
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Save</button>
+          <button class="btn btn-secondary" type="button" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="card">
+    <table>
+      <thead><tr><th>Name</th><th>Description</th><th></th></tr></thead>
+      <tbody>
+        @for (cat of categories; track cat.id) {
+          <tr>
+            <td>{{ cat.name }}</td>
+            <td>{{ cat.description }}</td>
+            <td>
+              <button class="btn btn-secondary" (click)="openEditForm(cat)">Edit</button>
+              <button class="btn btn-danger" (click)="deleteCategory(cat.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

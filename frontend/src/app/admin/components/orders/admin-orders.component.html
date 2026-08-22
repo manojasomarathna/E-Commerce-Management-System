@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>Manage Orders</h2>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Update</th></tr>
+      </thead>
+      <tbody>
+        @for (order of orders; track order.id) {
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.shippingAddress }}</td>
+            <td>Rs. {{ order.totalAmount | number:'1.2-2' }}</td>
+            <td><span [class]="badgeClass(order.status)">{{ order.status }}</span></td>
+            <td>
+              <select [ngModel]="order.status" (ngModelChange)="changeStatus(order, $event)">
+                @for (s of statuses; track s) {
+                  <option [value]="s">{{ s }}</option>
+                }
+              </select>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

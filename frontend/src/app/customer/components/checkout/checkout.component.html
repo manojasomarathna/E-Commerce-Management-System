@@ -1,0 +1,29 @@
+<div class="container" style="max-width: 600px;">
+  <h2>Checkout</h2>
+
+  @if (cart) {
+    <div class="card" style="margin-bottom:20px;">
+      <h3>Order Summary</h3>
+      @for (item of cart.items; track item.id) {
+        <p>{{ item.product.name }} × {{ item.quantity }} — Rs. {{ (item.product.price * item.quantity) | number:'1.2-2' }}</p>
+      }
+      <hr>
+      <h3>Total: Rs. {{ total | number:'1.2-2' }}</h3>
+    </div>
+  }
+
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="placeOrder()">
+      <label>Shipping Address</label>
+      <textarea formControlName="shippingAddress" rows="3" placeholder="Enter your full delivery address"></textarea>
+
+      @if (errorMessage) {
+        <p class="error-text">{{ errorMessage }}</p>
+      }
+
+      <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Placing order...' : 'Place Order' }}
+      </button>
+    </form>
+  </div>
+</div>

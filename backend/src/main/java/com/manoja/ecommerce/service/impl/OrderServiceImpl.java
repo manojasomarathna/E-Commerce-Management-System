@@ -81,11 +81,22 @@ public class OrderServiceImpl implements OrderService {
         cart.getItems().clear();
         cartRepository.save(cart);
 
-        // Extract inside transaction before session closes
+        // Email to customer and admin
         String customerEmail = user.getEmail();
         String customerName = user.getFullName();
         emailService.sendOrderConfirmation(savedOrder, customerEmail, customerName);
         emailService.sendOrderConfirmation(savedOrder, "manojamsomarathna07@gmail.com", "Admin");
+
+        // Email to each unique seller whose products were ordered
+        savedOrder.getItems().stream()
+                .map(item -> item.getProduct().getSeller())
+                .filter(seller -> seller != null)
+                .collect(java.util.stream.Collectors.toMap(
+                        com.manoja.ecommerce.entity.User::getId,
+                        seller -> seller,
+                        (a, b) -> a))
+                .values()
+                .forEach(seller -> emailService.sendSellerOrderNotification(savedOrder, seller));
 
         return savedOrder;
     }

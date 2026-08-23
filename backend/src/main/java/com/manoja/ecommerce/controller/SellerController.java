@@ -1,7 +1,10 @@
 package com.manoja.ecommerce.controller;
 
 import com.manoja.ecommerce.dto.ProductRequest;
+import com.manoja.ecommerce.dto.SellerStatsResponse;
+import com.manoja.ecommerce.entity.OrderItem;
 import com.manoja.ecommerce.entity.Product;
+import com.manoja.ecommerce.repository.OrderItemRepository;
 import com.manoja.ecommerce.security.SecurityUtil;
 import com.manoja.ecommerce.service.ProductService;
 import jakarta.validation.Valid;
@@ -11,10 +14,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.*;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/seller")
@@ -22,13 +25,16 @@ public class SellerController {
 
     private final ProductService productService;
     private final SecurityUtil securityUtil;
+    private final OrderItemRepository orderItemRepository;
 
     @Value("${app.upload.dir}")
     private String uploadDir;
 
-    public SellerController(ProductService productService, SecurityUtil securityUtil) {
+    public SellerController(ProductService productService, SecurityUtil securityUtil,
+                             OrderItemRepository orderItemRepository) {
         this.productService = productService;
         this.securityUtil = securityUtil;
+        this.orderItemRepository = orderItemRepository;
     }
 
     @PostMapping("/upload")
@@ -41,6 +47,42 @@ public class SellerController {
         Files.createDirectories(dir);
         Files.copy(file.getInputStream(), dir.resolve(filename), StandardCopyOption.REPLACE_EXISTING);
         return ResponseEntity.ok(Map.of("url", "/uploads/" + filename));
+    }
+
+    @GetMapping("/stats")
+    public ResponseEntity<SellerStatsResponse> getStats() {
+        Long sellerId = securityUtil.getCurrentUserId();
+        List<OrderItem> items = orderItemRepository.findBySellerIdNotCancelled(sellerId);
+
+        BigDecimal totalRevenue = items.stream()
+                .map(i -> i.getPriceAtPurchase().multiply(BigDecimal.valueOf(i.getQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        long totalProductsSold = items.stream().mapToLong(OrderItem::getQuantity).sum();
+
+        Set<Long> orderIds = items.stream().map(i -> i.getOrder().getId()).collect(Collectors.toSet());
+
+        // Monthly revenue
+        List<Object[]> raw = orderItemRepository.monthlyRevenueBySellerRaw(sellerId);
+        List<Map<String, Object>> monthly = raw.stream()
+                .map(r -> Map.<String, Object>of("month", r[0], "revenue", r[1]))
+                .toList();
+
+        // Top 5 products by revenue
+        Map<String, BigDecimal> productRevMap = new LinkedHashMap<>();
+        for (OrderItem item : items) {
+            String name = item.getProduct().getName();
+            BigDecimal rev = item.getPriceAtPurchase().multiply(BigDecimal.valueOf(item.getQuantity()));
+            productRevMap.merge(name, rev, BigDecimal::add);
+        }
+        List<Map<String, Object>> topProducts = productRevMap.entrySet().stream()
+                .sorted(Map.Entry.<String, BigDecimal>comparingByValue().reversed())
+                .limit(5)
+                .map(e -> Map.<String, Object>of("name", e.getKey(), "revenue", e.getValue()))
+                .toList();
+
+        return ResponseEntity.ok(new SellerStatsResponse(
+                totalRevenue, orderIds.size(), totalProductsSold, monthly, topProducts));
     }
 
     @GetMapping("/products")

@@ -62,6 +62,11 @@ export const routes: Routes = [
     loadComponent: () => import('./seller/components/dashboard/seller-dashboard.component').then(m => m.SellerDashboardComponent)
   },
   {
+    path: 'seller/analytics',
+    canActivate: [sellerGuard],
+    loadComponent: () => import('./seller/components/analytics/seller-analytics.component').then(m => m.SellerAnalyticsComponent)
+  },
+  {
     path: 'seller/products',
     canActivate: [sellerGuard],
     loadComponent: () => import('./seller/components/products/seller-products.component').then(m => m.SellerProductsComponent)

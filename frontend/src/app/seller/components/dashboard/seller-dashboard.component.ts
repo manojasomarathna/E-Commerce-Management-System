@@ -45,11 +45,26 @@ import { Product } from '../../../core/models/product.model';
             <p class="stat-value">{{ outOfStock }}</p>
           </div>
         </div>
+        <div class="stat-card revenue">
+          <span class="stat-icon">💰</span>
+          <div>
+            <p class="stat-label">Total Revenue</p>
+            <p class="stat-value">Rs. {{ totalRevenue | number:'1.0-0' }}</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🛒</span>
+          <div>
+            <p class="stat-label">Total Orders</p>
+            <p class="stat-value">{{ totalOrders }}</p>
+          </div>
+        </div>
       </div>
 
       <div class="quick-actions">
         <a routerLink="/seller/products" class="action-btn primary">📦 Manage Products</a>
         <a routerLink="/seller/products/new" class="action-btn secondary">➕ Add New Product</a>
+        <a routerLink="/seller/analytics" class="action-btn analytics">📊 View Analytics</a>
       </div>
     </div>
   `,
@@ -71,9 +86,10 @@ import { Product } from '../../../core/models/product.model';
       gap: 16px;
       box-shadow: 0 2px 12px rgba(0,0,0,0.07);
     }
+    .stat-card.revenue { border: 2px solid #f97316; }
     .stat-icon { font-size: 32px; }
     .stat-label { font-size: 12px; color: #6b7280; margin: 0 0 4px; }
-    .stat-value { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0; }
+    .stat-value { font-size: 22px; font-weight: 800; color: #0f172a; margin: 0; }
 
     .quick-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
@@ -86,10 +102,13 @@ import { Product } from '../../../core/models/product.model';
     }
     .action-btn.primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
     .action-btn.secondary { background: #fff; border: 2px solid #f97316; color: #f97316; }
+    .action-btn.analytics { background: #0f172a; color: #f97316; border: 2px solid #0f172a; }
   `]
 })
 export class SellerDashboardComponent implements OnInit {
   products: Product[] = [];
+  totalRevenue = 0;
+  totalOrders = 0;
 
   get inStock() { return this.products.filter(p => p.stockQuantity > 5).length; }
   get lowStock() { return this.products.filter(p => p.stockQuantity > 0 && p.stockQuantity <= 5).length; }
@@ -99,5 +118,9 @@ export class SellerDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.sellerService.getMyProducts().subscribe(p => this.products = p);
+    this.sellerService.getStats().subscribe(s => {
+      this.totalRevenue = s.totalRevenue;
+      this.totalOrders = s.totalOrders;
+    });
   }
 }

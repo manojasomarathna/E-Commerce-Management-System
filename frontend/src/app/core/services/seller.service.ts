@@ -4,6 +4,14 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Product, ProductRequest } from '../models/product.model';
 
+export interface SellerStats {
+  totalRevenue: number;
+  totalOrders: number;
+  totalProductsSold: number;
+  monthlyRevenue: { month: string; revenue: number }[];
+  topProducts: { name: string; revenue: number }[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class SellerService {
 
@@ -13,6 +21,10 @@ export class SellerService {
 
   getMyProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.baseUrl}/products`);
+  }
+
+  getStats(): Observable<SellerStats> {
+    return this.http.get<SellerStats>(`${this.baseUrl}/stats`);
   }
 
   createProduct(request: ProductRequest): Observable<Product> {

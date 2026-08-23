@@ -40,11 +40,13 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/uploads/**").permitAll()
                 .requestMatchers("GET", "/api/products/**").permitAll()
                 .requestMatchers("GET", "/api/categories/**").permitAll()
-                .requestMatchers("POST", "/api/products/**").hasRole("ADMIN")
-                .requestMatchers("PUT", "/api/products/**").hasRole("ADMIN")
-                .requestMatchers("DELETE", "/api/products/**").hasRole("ADMIN")
+                .requestMatchers("/api/seller/**").hasRole("SELLER")
+                .requestMatchers("POST", "/api/products/**").hasAnyRole("ADMIN")
+                .requestMatchers("PUT", "/api/products/**").hasAnyRole("ADMIN")
+                .requestMatchers("DELETE", "/api/products/**").hasAnyRole("ADMIN")
                 .requestMatchers("POST", "/api/categories/**").hasRole("ADMIN")
                 .requestMatchers("PUT", "/api/categories/**").hasRole("ADMIN")
                 .requestMatchers("DELETE", "/api/categories/**").hasRole("ADMIN")
@@ -61,7 +63,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:4200"));
+        configuration.setAllowedOrigins(List.of("http://localhost:4200", "http://localhost:4201"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);

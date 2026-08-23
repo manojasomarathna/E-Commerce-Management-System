@@ -5,26 +5,32 @@ import com.manoja.ecommerce.entity.*;
 import com.manoja.ecommerce.exception.BadRequestException;
 import com.manoja.ecommerce.exception.ResourceNotFoundException;
 import com.manoja.ecommerce.repository.*;
+import com.manoja.ecommerce.service.EmailService;
 import com.manoja.ecommerce.service.OrderService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
 
 @Service
+@Transactional
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
     private final CartRepository cartRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final EmailService emailService;
 
     public OrderServiceImpl(OrderRepository orderRepository, CartRepository cartRepository,
-                             ProductRepository productRepository, UserRepository userRepository) {
+                             ProductRepository productRepository, UserRepository userRepository,
+                             EmailService emailService) {
         this.orderRepository = orderRepository;
         this.cartRepository = cartRepository;
         this.productRepository = productRepository;
         this.userRepository = userRepository;
+        this.emailService = emailService;
     }
 
     @Override
@@ -74,6 +80,12 @@ public class OrderServiceImpl implements OrderService {
 
         cart.getItems().clear();
         cartRepository.save(cart);
+
+        // Extract inside transaction before session closes
+        String customerEmail = user.getEmail();
+        String customerName = user.getFullName();
+        emailService.sendOrderConfirmation(savedOrder, customerEmail, customerName);
+        emailService.sendOrderConfirmation(savedOrder, "manojamsomarathna07@gmail.com", "Admin");
 
         return savedOrder;
     }

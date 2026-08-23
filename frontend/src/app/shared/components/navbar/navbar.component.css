@@ -2,32 +2,100 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #1e293b;
-  padding: 14px 24px;
-  color: #fff;
+  background: linear-gradient(135deg, #0f172a, #1e3a5f);
+  padding: 12px 24px;
+  gap: 16px;
 }
 
 .brand {
-  font-size: 18px;
-  font-weight: 700;
-  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  color: #f97316;
+  white-space: nowrap;
 }
 
-.links {
+.nav-search {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 18px;
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 600px;
 }
 
-.links a {
-  color: #cbd5e1;
+.nav-search span { padding: 0 10px; font-size: 15px; color: #6b7280; }
+
+.nav-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 0;
   font-size: 14px;
-  font-weight: 500;
+  cursor: pointer;
+  margin: 0;
 }
 
-.links a:hover { color: #fff; }
+.nav-search button {
+  background: #f97316;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-.user-name {
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.nav-link { color: #cbd5e1; font-size: 13px; font-weight: 500; }
+.nav-link:hover { color: #f97316; }
+
+.nav-btn {
+  background: #f97316;
+  color: #fff;
+  padding: 7px 16px;
+  border-radius: 4px;
   font-size: 13px;
-  color: #94a3b8;
+  font-weight: 700;
 }
+
+.user-name { font-size: 13px; color: #94a3b8; }
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.logout-btn:hover { border-color: #f97316; color: #f97316; }
+
+.admin-bar {
+  background: #1e293b;
+  display: flex;
+  gap: 24px;
+  padding: 8px 24px;
+  border-top: 1px solid #334155;
+}
+.admin-bar a { color: #94a3b8; font-size: 13px; font-weight: 600; }
+.admin-bar a:hover { color: #f97316; }
+
+.category-bar {
+  background: #1e293b;
+  display: flex;
+  gap: 24px;
+  padding: 8px 24px;
+  border-top: 1px solid #334155;
+  overflow-x: auto;
+}
+.category-bar a { color: #94a3b8; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.category-bar a:hover { color: #f97316; }
+.category-bar a.active { color: #f97316; border-bottom: 2px solid #f97316; padding-bottom: 2px; font-weight: 700; }

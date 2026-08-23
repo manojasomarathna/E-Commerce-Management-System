@@ -1,27 +1,50 @@
 <nav class="navbar">
-  <a routerLink="/products" class="brand">🛒 Ecom Manager</a>
+  <div class="nav-left">
+    <a routerLink="/products" class="brand">🛒 ShopEase</a>
+  </div>
 
-  <div class="links">
-    <a routerLink="/products">Products</a>
+  <div class="nav-search">
+    <span>🔍</span>
+    <input type="text" placeholder="Search products, brands and more..." readonly (click)="goToProducts()">
+    <button (click)="goToProducts()">Search</button>
+  </div>
 
-    @if (auth.isLoggedIn() && !auth.isAdmin()) {
-      <a routerLink="/cart">Cart</a>
-      <a routerLink="/orders">My Orders</a>
-    }
-
-    @if (auth.isAdmin()) {
-      <a routerLink="/admin">Dashboard</a>
-      <a routerLink="/admin/products">Manage Products</a>
-      <a routerLink="/admin/categories">Manage Categories</a>
-      <a routerLink="/admin/orders">Manage Orders</a>
-    }
-
+  <div class="nav-right">
     @if (!auth.isLoggedIn()) {
-      <a routerLink="/login">Login</a>
-      <a routerLink="/register">Register</a>
+      <a routerLink="/login" class="nav-link">👤 Login</a>
+      <a routerLink="/register" class="nav-btn">Register</a>
     } @else {
-      <span class="user-name">Hi, {{ auth.currentUser()?.fullName }}</span>
-      <button class="btn btn-secondary" (click)="logout()">Logout</button>
+      <span class="user-name">👤 {{ auth.currentUser()?.fullName }}</span>
+      @if (!auth.isAdmin() && !auth.isSeller()) {
+        <a routerLink="/cart" class="nav-link">🛒 Cart</a>
+        <a routerLink="/orders" class="nav-link">📦 Orders</a>
+      }
+      <button class="logout-btn" (click)="logout()">Logout</button>
     }
   </div>
 </nav>
+
+@if (auth.isSeller()) {
+  <div class="admin-bar">
+    <a routerLink="/seller">📊 Dashboard</a>
+    <a routerLink="/seller/products">📦 My Products</a>
+  </div>
+}
+
+@if (auth.isAdmin()) {
+  <div class="admin-bar">
+    <a routerLink="/admin">📊 Dashboard</a>
+    <a routerLink="/admin/products">📦 Products</a>
+    <a routerLink="/admin/categories">🏷️ Categories</a>
+    <a routerLink="/admin/orders">📋 Orders</a>
+  </div>
+}
+
+@if (!auth.isAdmin() && !auth.isSeller()) {
+  <div class="category-bar">
+    <a (click)="filterCategory(null)" [class.active]="!activeCat">All</a>
+    @for (cat of categories; track cat.id) {
+      <a (click)="filterCategory(cat.id)" [class.active]="activeCat === cat.id">{{ cat.name }}</a>
+    }
+  </div>
+}

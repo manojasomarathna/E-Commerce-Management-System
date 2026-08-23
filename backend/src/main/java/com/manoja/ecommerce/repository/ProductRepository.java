@@ -19,4 +19,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> searchByKeyword(@Param("keyword") String keyword);
 
     List<Product> findByStockQuantityLessThan(Integer threshold);
+
+    List<Product> findBySellerIdAndActiveTrue(Long sellerId);
 }

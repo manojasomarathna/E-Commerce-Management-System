@@ -27,6 +27,7 @@ public class User {
     private String email;
 
     @Column(nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private String password;
 
     @Column(length = 20)
@@ -53,6 +54,6 @@ public class User {
     }
 
     public enum Role {
-        CUSTOMER, ADMIN
+        CUSTOMER, SELLER, ADMIN
     }
 }

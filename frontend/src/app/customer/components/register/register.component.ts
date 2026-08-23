@@ -82,6 +82,29 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .input-group textarea { resize: none; }
 
+    .role-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .role-selector label {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #6b7280;
+      transition: all 0.2s;
+    }
+    .role-selector label.active {
+      border-color: #f97316;
+      color: #f97316;
+      background: #fff7ed;
+    }
+
     .register-btn {
       width: 100%;
       padding: 13px;
@@ -115,7 +138,8 @@ export class RegisterComponent {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
     phone: [''],
-    address: ['']
+    address: [''],
+    role: ['CUSTOMER']
   });
 
   errorMessage = '';
@@ -132,7 +156,8 @@ export class RegisterComponent {
     this.auth.register(this.form.getRawValue() as any).subscribe({
       next: () => {
         this.loading = false;
-        this.router.navigate(['/products']);
+        const role = this.form.get('role')?.value;
+        this.router.navigate([role === 'SELLER' ? '/seller' : '/products']);
       },
       error: (err) => {
         this.loading = false;

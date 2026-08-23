@@ -43,6 +43,15 @@
           <textarea formControlName="address" rows="2" placeholder="Delivery Address (optional)"></textarea>
         </div>
 
+        <div class="role-selector">
+          <label [class.active]="form.get('role')?.value === 'CUSTOMER'" (click)="form.get('role')?.setValue('CUSTOMER')">
+            🛍️ Customer
+          </label>
+          <label [class.active]="form.get('role')?.value === 'SELLER'" (click)="form.get('role')?.setValue('SELLER')">
+            🏪 Seller
+          </label>
+        </div>
+
         @if (errorMessage) {
           <p class="error-text">{{ errorMessage }}</p>
         }

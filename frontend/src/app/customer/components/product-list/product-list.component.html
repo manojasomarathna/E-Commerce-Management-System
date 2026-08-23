@@ -43,7 +43,7 @@
               {{ product.stockQuantity > 0 ? product.stockQuantity + ' left' : '' }}
             </span>
           </div>
-          @if (auth.isLoggedIn() && !auth.isAdmin()) {
+          @if (auth.isLoggedIn() && !auth.isAdmin() && !auth.isSeller()) {
             <button class="add-cart-btn" [disabled]="product.stockQuantity === 0" (click)="addToCart(product)">
               🛒 Add to Cart
             </button>

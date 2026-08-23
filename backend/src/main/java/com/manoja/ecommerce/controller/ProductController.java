@@ -24,6 +24,11 @@ public class ProductController {
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) String keyword) {
 
+        if (keyword != null && !keyword.isBlank() && categoryId != null) {
+            return ResponseEntity.ok(productService.searchProducts(keyword).stream()
+                    .filter(p -> p.getCategory() != null && p.getCategory().getId().equals(categoryId))
+                    .toList());
+        }
         if (keyword != null && !keyword.isBlank()) {
             return ResponseEntity.ok(productService.searchProducts(keyword));
         }

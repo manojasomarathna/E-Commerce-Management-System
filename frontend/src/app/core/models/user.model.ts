@@ -3,7 +3,7 @@ export interface AuthResponse {
   userId: number;
   fullName: string;
   email: string;
-  role: 'CUSTOMER' | 'ADMIN';
+  role: 'CUSTOMER' | 'ADMIN' | 'SELLER';
 }
 
 export interface RegisterRequest {
@@ -12,6 +12,7 @@ export interface RegisterRequest {
   password: string;
   phone?: string;
   address?: string;
+  role?: string;
 }
 
 export interface LoginRequest {

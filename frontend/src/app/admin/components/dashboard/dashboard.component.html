@@ -28,19 +28,136 @@
     <a routerLink="/admin/orders" class="btn btn-primary">Manage Orders</a>
   </div>
 
-  <div class="card">
-    <h3>Low Stock Alert (below 10 units)</h3>
-    @if (lowStockProducts.length > 0) {
-      <table>
-        <thead><tr><th>Product</th><th>Stock</th></tr></thead>
-        <tbody>
-          @for (p of lowStockProducts; track p.id) {
-            <tr><td>{{ p.name }}</td><td style="color:#dc2626; font-weight:600;">{{ p.stockQuantity }}</td></tr>
-          }
-        </tbody>
-      </table>
-    } @else {
-      <p>All products are well stocked. ✅</p>
-    }
-  </div>
+  @if (lowStockProducts.length > 0) {
+    <div class="low-stock-banner">
+      <div class="banner-header">
+        <span class="banner-icon">⚠️</span>
+        <div>
+          <h3>Low Stock Alert</h3>
+          <p>{{ lowStockProducts.length }} product(s) running low — restock soon!</p>
+        </div>
+      </div>
+      <div class="stock-cards">
+        @for (p of lowStockProducts; track p.id) {
+          <div class="stock-card" [class.critical]="p.stockQuantity <= 3">
+            <div class="stock-card-left">
+              <span class="stock-emoji">{{ p.stockQuantity <= 3 ? '🔴' : '🟠' }}</span>
+              <span class="stock-name">{{ p.name }}</span>
+            </div>
+            <div class="stock-badge" [class.critical]="p.stockQuantity <= 3">
+              {{ p.stockQuantity }} left
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="all-good">
+      <span>✅</span>
+      <p>All products are well stocked!</p>
+    </div>
+  }
 </div>
+
+<style>
+  .low-stock-banner {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 2px solid #f97316;
+    border-radius: 16px;
+    padding: 24px;
+    animation: pulse-border 2s infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(249,115,22,0); }
+  }
+
+  .banner-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .banner-icon { font-size: 40px; }
+
+  .banner-header h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #c2410c;
+    margin: 0 0 4px;
+  }
+
+  .banner-header p {
+    font-size: 13px;
+    color: #9a3412;
+    margin: 0;
+  }
+
+  .stock-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .stock-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    border-left: 4px solid #f97316;
+  }
+
+  .stock-card.critical {
+    border-left-color: #dc2626;
+    background: #fff5f5;
+  }
+
+  .stock-card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stock-emoji { font-size: 18px; }
+
+  .stock-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .stock-badge {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1.5px solid #f97316;
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .stock-badge.critical {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #dc2626;
+  }
+
+  .all-good {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f0fdf4;
+    border: 2px solid #16a34a;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #15803d;
+  }
+
+  .all-good span { font-size: 24px; }
+</style>

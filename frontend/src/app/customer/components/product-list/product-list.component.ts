@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../../core/services/product.service';
 import { CategoryService } from '../../../core/services/category.service';
 import { CartService } from '../../../core/services/cart.service';
@@ -162,12 +162,16 @@ export class ProductListComponent implements OnInit {
     private productService: ProductService,
     private categoryService: CategoryService,
     private cartService: CartService,
+    private route: ActivatedRoute,
     public auth: AuthService
   ) {}
 
   ngOnInit(): void {
     this.categoryService.getAll().subscribe(categories => this.categories = categories);
-    this.loadProducts();
+    this.route.queryParams.subscribe(params => {
+      this.selectedCategoryId = params['categoryId'] ? +params['categoryId'] : null;
+      this.loadProducts();
+    });
   }
 
   loadProducts(): void {

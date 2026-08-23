@@ -35,19 +35,26 @@ public class AuthServiceImpl implements AuthService {
             throw new BadRequestException("An account with this email already exists");
         }
 
+        User.Role userRole = User.Role.CUSTOMER;
+        if ("SELLER".equalsIgnoreCase(request.getRole())) {
+            userRole = User.Role.SELLER;
+        }
+
         User user = User.builder()
                 .fullName(request.getFullName())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .phone(request.getPhone())
                 .address(request.getAddress())
-                .role(User.Role.CUSTOMER)
+                .role(userRole)
                 .build();
 
         user = userRepository.save(user);
 
-        Cart cart = Cart.builder().user(user).build();
-        cartRepository.save(cart);
+        if (userRole == User.Role.CUSTOMER) {
+            Cart cart = Cart.builder().user(user).build();
+            cartRepository.save(cart);
+        }
 
         String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name(), user.getId());
 

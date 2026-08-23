@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
+import { sellerGuard } from './core/guards/seller.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'products', pathMatch: 'full' },
@@ -54,6 +55,16 @@ export const routes: Routes = [
     path: 'admin/orders',
     canActivate: [adminGuard],
     loadComponent: () => import('./admin/components/orders/admin-orders.component').then(m => m.AdminOrdersComponent)
+  },
+  {
+    path: 'seller',
+    canActivate: [sellerGuard],
+    loadComponent: () => import('./seller/components/dashboard/seller-dashboard.component').then(m => m.SellerDashboardComponent)
+  },
+  {
+    path: 'seller/products',
+    canActivate: [sellerGuard],
+    loadComponent: () => import('./seller/components/products/seller-products.component').then(m => m.SellerProductsComponent)
   },
   { path: '**', redirectTo: 'products' }
 ];

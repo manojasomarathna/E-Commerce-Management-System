@@ -11,8 +11,10 @@ import com.manoja.ecommerce.repository.CartRepository;
 import com.manoja.ecommerce.repository.ProductRepository;
 import com.manoja.ecommerce.service.CartService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class CartServiceImpl implements CartService {
 
     private final CartRepository cartRepository;

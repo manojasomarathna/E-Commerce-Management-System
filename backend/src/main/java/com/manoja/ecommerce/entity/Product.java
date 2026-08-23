@@ -37,9 +37,14 @@ public class Product {
     @Column(length = 500)
     private String imageUrl;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "category_id")
     private Category category;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "seller_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private User seller;
 
     @Column(nullable = false)
     @Builder.Default

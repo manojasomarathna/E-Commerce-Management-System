@@ -47,6 +47,10 @@ export class AuthService {
     return !!this.authState();
   }
 
+  isSeller(): boolean {
+    return this.authState()?.role === 'SELLER';
+  }
+
   isAdmin(): boolean {
     return this.authState()?.role === 'ADMIN';
   }
